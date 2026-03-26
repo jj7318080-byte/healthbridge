@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>HealthBridge | Next-Gen Healthcare Supportive System</title>
+  <!-- Bootstrap 5 CSS + Icons + Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: modern sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4fbf8;
+      color: #1e2f3e;
+      scroll-behavior: smooth;
+    }
+    /* medical color palette: blue, green, white */
+    :root {
+      --primary-blue: #2c7da0;
+      --primary-dark: #1f5068;
+      --secondary-green: #2e7d64;
+      --light-mint: #e0f2ef;
+      --soft-white: #ffffff;
+      --gray-light: #f8fafc;
+    }
+    .navbar {
+      background-color: var(--soft-white);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      backdrop-filter: blur(2px);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: var(--primary-blue) !important;
+    }
+    .navbar-brand i {
+      color: var(--secondary-green);
+      margin-right: 6px;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #2c3e4e !important;
+      transition: 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--primary-blue) !important;
+      transform: translateY(-2px);
+    }
+    .hero {
+      background: linear-gradient(135deg, #eef7f3 0%, #ffffff 100%);
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid #cfe6df;
+    }
+    .btn-primary-custom {
+      background-color: var(--primary-blue);
+      border: none;
+      padding: 10px 24px;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: 0.2s;
+    }
+    .btn-primary-custom:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(44,125,160,0.3);
+    }
+    .btn-emergency {
+      background-color: #dc3545;
+      border-radius: 40px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 12px 26px;
+    }
+    .btn-emergency:hover {
+      background-color: #b02a37;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(220,53,69,0.3);
+    }
+    .card-hover {
+      transition: all 0.25s ease-in-out;
+      border: none;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 32px rgba(0,0,0,0.1);
+    }
+    .doctor-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-top: 1rem;
+      border: 3px solid var(--light-mint);
+    }
+    .section-title {
+      font-weight: 700;
+      border-left: 6px solid var(--secondary-green);
+      padding-left: 18px;
+      margin-bottom: 2rem;
+    }
+    .footer {
+      background-color: #1e2f3e;
+      color: #d4e2e9;
+    }
+    .symptom-box {
+      background: #ffffffdd;
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+    }
+    .badge-rating {
+      background-color: #ffb74d;
+      color: #3e2a1f;
+    }
+    .emergency-panel {
+      background: #fff6e8;
+      border-left: 6px solid #dc3545;
+    }
+    @media (max-width: 768px) {
+      .hero {
+        padding: 2.5rem 0;
+      }
+      .navbar-brand {
+        font-size: 1.4rem;
+      }
+    }
+    .sticky-top {
+      top: 0;
+    }
+    .health-alert {
+      border-radius: 20px;
+      background: #eef2fa;
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-hand-holding-heart"></i> HealthBridge</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#doctorFinder">Available Doctors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#appointment">Book Appointment</a></li>
+        <li class="nav-item"><a class="nav-link" href="#emergency">Emergency</a></li>
+        <li class="nav-item"><a class="nav-link" href="#healthMonitor">Health Monitor</a></li>
+        <li class="nav-item"><a class="nav-link" href="#patientData">Patient Data</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Help">Help</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME Section + Hero -->
+  <section id="home">
+    <div class="hero">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6">
+            <h1 class="display-4 fw-bold" style="color: #1f5068;">Smart Healthcare Support <br> <span style="color:#2e7d64;">for Everyone</span></h1>
+            <p class="lead mt-3">Instant access to doctors, emergency help, and AI-powered health insights. Your wellness companion.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#doctorFinder" class="btn btn-primary-custom btn-lg"><i class="fas fa-user-md me-2"></i>Available Doctors</a>
+              <a href="#emergency" class="btn btn-outline-danger btn-lg"><i class="fas fa-ambulance me-2"></i>Emergency Help</a>
+              <a href="#appointment" class="btn btn-outline-success btn-lg"><i class="fas fa-calendar-check me-2"></i>Book Appointment</a>
+              <a href="#healthAwareness" class="btn btn-outline-info btn-lg"><i class="fas fa-leaf me-2"></i>Health Tips</a>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <div class="d-flex justify-content-center gap-4 flex-wrap">
+              <i class="fas fa-heartbeat fa-4x" style="color:#2c7da0; animation: pulse 2s infinite;"></i>
+              <i class="fas fa-stethoscope fa-4x" style="color:#2e7d64;"></i>
+              <i class="fas fa-chart-line fa-4x" style="color:#1f5068;"></i>
+              <i class="fas fa-brain fa-4x" style="color:#61a5c2;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTOR FINDER Section -->
+  <section id="doctorFinder" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-search me-2"></i> Available Doctors</h2>
+      <div id="doctorCardsContainer" class="row g-4">
+        <!-- dynamic doctor cards via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLINE APPOINTMENT BOOKING + confirmation -->
+  <section id="appointment" class="py-5" style="background: var(--light-mint);">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-notes-medical"></i> Book Appointment</h2>
+      <div class="row">
+        <div class="col-lg-7">
+          <form id="appointmentForm" class="bg-white p-4 rounded-4 shadow-sm">
+            <div class="row g-3">
+              <div class="col-md-6"><input type="text" id="patName" class="form-control" placeholder="Full Name" required></div>
+              <div class="col-md-6"><input type="number" id="patAge" class="form-control" placeholder="Age" required></div>
+              <div class="col-12"><textarea id="problemDesc" rows="2" class="form-control" placeholder="Problem Description"></textarea></div>
+              <div class="col-md-6"><select id="doctorSelect" class="form-select" required>
+  <option value="">Select Doctor</option>
+  <option value="Arunika">Pediatrician</option>
+  <option value="Santhini">Cardiologist</option>
+  <option value="Joncy Prishkilla">Dermatologist</option>
+  <option value="Hariharan">Orthopedic</option>
+  <option value="Jayasri">Neurologist</option>
+</select></select></div>
+              <div class="col-md-3"><input type="date" id="appDate" class="form-control" required></div>
+              <div class="col-md-3"><input type="time" id="appTime" class="form-control" required></div>
+              <div class="col-12"><button type="submit" class="btn btn-success px-4"><i class="fas fa-check-circle"></i> Confirm Booking</button></div>
+            </div>
+          </form>
+          <div id="bookingMessage" class="mt-3 alert d-none"></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="bg-white p-4 rounded-4 shadow-sm">
+            <h5><i class="fas fa-lightbulb"></i> Smart Health Suggestion</h5>
+            <div id="symptomChecker">
+              <label class="form-label">AI-style symptom checker: Describe symptom</label>
+              <input type="text" id="symptomInput" class="form-control" placeholder="e.g., headache, fever, fatigue">
+              <button id="symptomCheckBtn" class="btn btn-sm btn-info mt-2">Check Suggestion</button>
+              <div id="symptomAdvice" class="mt-2 small fst-italic text-secondary"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY SUPPORT + one-click SOS -->
+  <section id="emergency" class="py-5 bg-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h2 class="section-title"><i class="fas fa-exclamation-triangle text-danger"></i> Emergency Support</h2>
+          <button id="sosButton" class="btn btn-emergency btn-lg w-100 mb-4"><i class="fas fa-phone-alt"></i> 🚨 ONE-Click SOS Emergency 🚨</button>
+          <div id="sosAlert" class="alert alert-warning d-none"></div>
+          <div class="emergency-panel p-3 rounded-3">
+            <h5><i class="fas fa-hospital"></i> Nearby Hospitals & Ambulance</h5>
+            <ul class="list-unstyled">
+              <li><i class="fas fa-ambulance text-danger"></i> Ambulance: 102 / 108</li>
+              <li><i class="fas fa-hospital"></i> City Central Hospital - 011 4123 4567</li>
+              <li><i class="fas fa-clinic-medical"></i> Greenlife Medical Center - 011 9876 5432</li>
+            </ul>
+            <hr>
+            <h6>Emergency Tips</h6>
+            <ul>
+              <li><strong>Heart Attack:</strong> Call emergency, keep person seated, loosen clothing.</li>
+              <li><strong>Accident:</strong> Do not move injured, stop bleeding with pressure, call ambulance.</li>
+              <li><strong>Stroke:</strong> FAST: Face drooping, Arm weakness, Speech difficulty → Time to call emergency.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-hover p-3">
+            <h5><i class="fas fa-chart-simple"></i> Emergency Quick Access Panel</h5>
+            <div class="d-flex flex-wrap gap-3 mt-3">
+              <a href="tel:911" class="btn btn-outline-danger"><i class="fas fa-phone"></i> 911</a>
+              <a href="#" class="btn btn-outline-secondary" id="poisonHelpBtn"><i class="fas fa-skull-crossbones"></i> Poison Help</a>
+              <a href="#" class="btn btn-outline-info" id="mentalCrisisBtn"><i class="fas fa-heart-broken"></i> Mental Crisis</a>
+            </div>
+            <div id="quickHelpMsg" class="mt-3 text-muted"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH MONITORING SECTION -->
+  <section id="healthMonitor" class="py-5" style="background: #eef3fc;">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-heartbeat"></i> Health Monitoring & Advice</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <label>Heart Rate (bpm)</label>
+          <input type="number" id="heartRate" class="form-control" placeholder="60-100 normal">
+        </div>
+        <div class="col-md-4">
+          <label>Blood Pressure (systolic)</label>
+          <input type="number" id="bpSystolic" class="form-control" placeholder="e.g., 120">
+        </div>
+        <div class="col-md-4">
+          <label>Temperature (°C)</label>
+          <input type="number" step="0.1" id="temperature" class="form-control" placeholder="36.1-37.2">
+        </div>
+        <div class="col-12 mt-3">
+          <button id="healthCheckBtn" class="btn btn-primary">Get Health Advice</button>
+          <div id="healthAdviceMsg" class="alert alert-light mt-3 border-start border-4 border-success"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH AWARENESS CARDS -->
+  <section id="healthAwareness" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-seedling"></i> Health Awareness</h2>
+      <div class="row g-4">
+        <div class="col-md-3"><div class="card card-hover h-100 p-3"><i class="fas fa-apple-alt fa-2x text-success"></i><h5>Nutrition</h5><p>Eat colorful veggies, hydrate, limit processed sugar.</p></div></div>
+        <div class="col-md-3"><div class="card card-hover h-100 p-3"><i class="fas fa-brain fa-2x text-primary"></i><h5>Mental Health</h5><p>Mindfulness, talk therapy, 7-9h sleep.</p></div></div>
+        <div class="col-md-3"><div class="card card-hover h-100 p-3"><i class="fas fa-dumbbell fa-2x text-info"></i><h5>Exercise</h5><p>150 mins moderate activity weekly, stretching.</p></div></div>
+        <div class="col-md-3"><div class="card card-hover h-100 p-3"><i class="fas fa-shield-virus fa-2x text-danger"></i><h5>Disease Prevention</h5><p>Vaccination, regular checkups, hand hygiene.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATIENT DATA TRACKER + PREVIOUS APPOINTMENTS -->
+  <section id="patientData" class="py-5" style="background: #f9fefb;">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-chart-line"></i> Patient Data Tracker</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card p-3 mb-3">
+            <h5>Add Health Record</h5>
+            <div class="input-group"><input type="text" id="recordName" placeholder="Patient Name" class="form-control"><input type="text" id="recordCondition" placeholder="Condition/Visit" class="form-control"><button id="addRecordBtn" class="btn btn-sm btn-secondary">+ Add</button></div>
+            <ul id="patientRecordsList" class="list-group mt-3"></ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-3">
+            <h5><i class="fas fa-calendar-alt"></i> Previous Appointments</h5>
+            <ul id="appointmentsHistoryList" class="list-group"></ul>
+            <p class="small text-muted mt-2">Appointments from booking will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP & FAQ -->
+  <section id="Help" class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-6">
+          <h3>Help</h3>
+          <form id="HelpForm">
+            <input type="text" class="form-control mb-2" placeholder="Your Name" id="HelpName">
+            <input type="phone" class="form-control mb-2" placeholder="Phone Number" id="HelpEmail">
+            <textarea rows="3" class="form-control mb-2" placeholder="Message" id="HelpMsg"></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div id="HelpFeedback" class="mt-2"></div>
+          </form>
+        </div>
+        <div class="col-md-6">
+          <h3>Healthcare FAQ</h3>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How to choose a doctor?</button></h2><div id="faq1" class="accordion-collapse collapse show"><div class="accordion-body">Use our Doctor Finder by specialty and location. Check ratings.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">What to do in emergency?</button></h2><div id="faq2" class="accordion-collapse collapse"><div class="accordion-body">Click SOS button or call ambulance 102. Follow emergency tips above.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Is HealthBridge free?</button></h2><div id="faq3" class="accordion-collapse collapse"><div class="accordion-body">Yes, our supportive system is free for all essential features.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer py-4 mt-4">
+  <div class="container text-center">
+    <p class="mb-0"><i class="fas fa-heart text-danger"></i> HealthBridge – Smart Healthcare Supportive System | 24/7 Care</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ---------- DOCTOR DATABASE ----------
+  const doctors = [
+    { id:1, name:"Dr. Santhini", specialty:"Cardiologist", hospital:"City Heart Institute", location:"Thanjavur", rating:4.8, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrFyj_wlfW9Dpt2GZ3mTv9_pq3qzCd80FMag&s"},
+    { id:2, name:"Dr. Jayasri", specialty:"Neurologist", hospital:"Neuro Care Center", location:"Kumbakonam", rating:4.9, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6qJf7moYX6-DD-4dxFh5GD-HxOubzYjZbgg&s" },
+    { id:3, name:"Dr. Arunika", specialty:"Pediatrician", hospital:"Children's Clinic", location:"Thiruvarur", rating:4.7, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvWM15IpDiG5Ryvyhbb1iiFYsY8jftLGCwVw&s" },
+    { id:4, name:"Dr. Hariharan", specialty:"Orthopedic", hospital:"Bone & Joint Hospital", location:"Papanasam", rating:4.6, img:"https://www.behindwoods.com/tamil-movies/doctor/stills-photos-pictures/doctor-stills-photos-pictures-04.jpg" },
+    { id:5, name:"Dr. Joncy Prishkilla", specialty:"Dermatologist", hospital:"Skin Wellness", location:"Thanjavur", rating:4.9, img:"https://i.pinimg.com/474x/6b/ee/de/6beedebc89dc658080fa8c06a81aab5e.jpg" }
+  ];
+
+  function renderDoctors(filterSpecialty="", filterLocation="") {
+    let filtered = doctors.filter(doc => 
+      doc.specialty.toLowerCase().includes(filterSpecialty.toLowerCase()) && 
+      doc.hospital.toLowerCase().includes(filterLocation.toLowerCase())
+    );
+    const container = document.getElementById("doctorCardsContainer");
+    if(!container) return;
+    container.innerHTML = filtered.map(doc => `
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-hover doctor-card h-100 text-center p-3">
+          <img src="${doc.img}" alt="doc" class="mx-auto">
+          <h5 class="mt-2">${doc.name}</h5>
+          <p class="text-muted"><i class="fas fa-stethoscope"></i> ${doc.specialty}</p>
+          <p><i class="fas fa-map-marker-alt"></i> ${doc.hospital}, ${doc.location}</p>
+          <div><span class="badge bg-warning text-dark">⭐ ${doc.rating}</span></div>
+          <button class="btn btn-sm btn-outline-primary mt-2 bookDoctorBtn" data-doctor="${doc.name}">Appointment</button>
+        </div>
+      </div>
+    `).join("");
+    document.querySelectorAll(".bookDoctorBtn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const docName = btn.getAttribute("data-doctor");
+        const selectEl = document.getElementById("doctorSelect");
+        if(selectEl) {
+          for(let opt of selectEl.options) if(opt.value === docName) opt.selected = true;
+          document.getElementById("appointment").scrollIntoView({behavior:"smooth"});
+        }
+      });
+    });
+  }
+
+
+  // appointment storage & patient data
+  let appointmentsHistory = JSON.parse(localStorage.getItem("hb_appointments")) || [];
+  let patientRecords = JSON.parse(localStorage.getItem("hb_patients")) || [];
+
+  function updateAppointmentListUI() {
+    const list = document.getElementById("appointmentsHistoryList");
+    if(list) list.innerHTML = appointmentsHistory.map(app => `<li class="list-group-item">📅 ${app.name} | ${app.date} ${app.time} | Dr. ${app.doctor} - ${app.problem}</li>`).join('');
+    if(appointmentsHistory.length===0) list.innerHTML = '<li class="list-group-item text-muted">No previous appointments</li>';
+    localStorage.setItem("hb_appointments", JSON.stringify(appointmentsHistory));
+  }
+
+  function updatePatientRecordsUI() {
+    const recList = document.getElementById("patientRecordsList");
+    if(recList) recList.innerHTML = patientRecords.map(rec => `<li class="list-group-item">👤 ${rec.name} – ${rec.condition}</li>`).join('');
+    localStorage.setItem("hb_patients", JSON.stringify(patientRecords));
+  }
+
+  // Book appointment form
+  document.getElementById("appointmentForm")?.addEventListener("submit", function(e){
+    e.preventDefault();
+    const name = document.getElementById("patName").value;
+    const age = document.getElementById("patAge").value;
+    const problem = document.getElementById("problemDesc").value;
+    const doctor = document.getElementById("doctorSelect").value;
+    const date = document.getElementById("appDate").value;
+    const time = document.getElementById("appTime").value;
+    if(!name || !age || !doctor || !date || !time) {
+      showMsg("Please fill all required fields.", "danger");
+      return;
+    }
+    const newApp = { name, age, problem, doctor, date, time };
+    appointmentsHistory.unshift(newApp);
+    updateAppointmentListUI();
+    showMsg(`✅ Appointment confirmed with ${doctor} on ${date} at ${time}.`, "success");
+    this.reset();
+  });
+
+  function showMsg(msg, type) {
+    const msgDiv = document.getElementById("bookingMessage");
+    msgDiv.className = `alert alert-${type} mt-3`;
+    msgDiv.innerHTML = msg;
+    msgDiv.classList.remove("d-none");
+    setTimeout(()=>msgDiv.classList.add("d-none"), 4000);
+  }
+
+  // SOS
+  document.getElementById("sosButton")?.addEventListener("click", ()=>{
+    const sosDiv = document.getElementById("sosAlert");
+    sosDiv.innerHTML = "🚨 Emergency Alert triggered! Nearby ambulance contact: 102. Stay calm, help is on the way. 🚨";
+    sosDiv.classList.remove("d-none");
+    setTimeout(()=> sosDiv.classList.add("d-none"), 8000);
+  });
+
+  // Health monitoring advice
+  document.getElementById("healthCheckBtn")?.addEventListener("click", ()=>{
+    let hr = parseInt(document.getElementById("heartRate").value);
+    let bp = parseInt(document.getElementById("bpSystolic").value);
+    let temp = parseFloat(document.getElementById("temperature").value);
+    let advice = "";
+    if(hr && (hr<60 || hr>100)) advice += "⚠️ Heart rate abnormal. Consult doctor. ";
+    else if(hr) advice += "❤️ Heart rate normal. ";
+    if(bp && (bp<90 || bp>140)) advice += "⚠️ Blood pressure out of range. ";
+    else if(bp) advice += "💙 BP is within normal range. ";
+    if(temp && (temp<36.1 || temp>37.2)) advice += "⚠️ Temperature abnormal, possible fever. ";
+    else if(temp) advice += "🌡️ Temperature stable. ";
+    if(!hr && !bp && !temp) advice = "Enter values to receive health advice.";
+    document.getElementById("healthAdviceMsg").innerHTML = `<i class="fas fa-info-circle"></i> ${advice || "All metrics look good! Stay healthy."}`;
+  });
+
+  // AI-style symptom checker
+  document.getElementById("symptomCheckBtn")?.addEventListener("click",()=>{
+    const sym = document.getElementById("symptomInput").value.toLowerCase();
+    let out = "";
+    if(sym.includes("headache")) out = "Possible tension or dehydration. Rest and hydrate. If persistent, consult doctor.";
+    else if(sym.includes("fever")) out = "Monitor temperature, rest, fluids. Seek medical if >38.5°C persists.";
+    else if(sym.includes("cough")) out = "Could be cold or allergy. Use steam, avoid irritants.";
+    else if(sym.includes("fatigue")) out = "Lack of sleep, stress. Take breaks, balanced nutrition.";
+    else out = "Describe more details or consult a specialist for accurate advice.";
+    document.getElementById("symptomAdvice").innerHTML = `<i class="fas fa-robot"></i> ${out}`;
+  });
+
+  // Filter doctors
+  document.getElementById("filterDoctorBtn")?.addEventListener("click",()=>{
+    const spec = document.getElementById("searchSpecialty").value;
+    const loc = document.getElementById("searchLocation").value;
+    renderDoctors(spec, loc);
+  });
+  // Patient Data: add record
+  document.getElementById("addRecordBtn")?.addEventListener("click",()=>{
+    const pname = document.getElementById("recordName").value.trim();
+    const pcond = document.getElementById("recordCondition").value.trim();
+    if(pname && pcond) patientRecords.push({name:pname, condition:pcond});
+    else alert("Enter both fields");
+    updatePatientRecordsUI();
+    document.getElementById("recordName").value=""; document.getElementById("recordCondition").value="";
+  });
+
+  // Contact form
+  document.getElementById("contactForm")?.addEventListener("submit",(e)=>{
+    e.preventDefault();
+    document.getElementById("contactFeedback").innerHTML = '<div class="alert alert-success">✅ Message sent! We’ll respond soon.</div>';
+    e.target.reset();
+  });
+  // quick help panel
+  document.getElementById("poisonHelpBtn")?.addEventListener("click",(e)=> { e.preventDefault(); document.getElementById("quickHelpMsg").innerHTML = "Poison Control: 1-800-222-1222. Seek ER immediately."; });
+  document.getElementById("mentalCrisisBtn")?.addEventListener("click",(e)=> { e.preventDefault(); document.getElementById("quickHelpMsg").innerHTML = "Mental Health Helpline: 988. You're not alone."; });
+
+  // initial load
+  renderDoctors();
+  populateDoctorSelect();
+  updateAppointmentListUI();
+  updatePatientRecordsUI();
+  // date default set to today
+  if(document.getElementById("appDate")){
+    let today = new Date().toISOString().split('T')[0];
+    document.getElementById("appDate").value = today;
+  }
+</script>
+</body>
+</html>
+```
